@@ -1,4 +1,4 @@
-# Random Number Generator (LCG)
+
 class RandomGenerator:
 
     def __init__(self, seed=42):
@@ -11,8 +11,6 @@ class RandomGenerator:
         self.z = (self.a * self.z + self.c) % self.m
         return self.z / self.m
 
-
-# Convert random number to interarrival time
 def get_interarrival_time(rn):
 
     if rn < 0.15:
@@ -24,8 +22,6 @@ def get_interarrival_time(rn):
     else:
         return 3
 
-
-# Determine the type of service
 def get_service_type(rn):
 
     if rn < 0.30:
@@ -33,8 +29,6 @@ def get_service_type(rn):
     else:
         return "Deposit/Withdraw"
 
-
-# Generate teller service time
 def get_teller_service_time(rn):
 
     if rn < 0.20:
@@ -44,8 +38,6 @@ def get_teller_service_time(rn):
     else:
         return 4
 
-
-# Generate account service time
 def get_account_service_time(rn):
 
     if rn < 0.20:
@@ -55,8 +47,6 @@ def get_account_service_time(rn):
     else:
         return 8
 
-
-# Generate all customer data
 def generate_customers(number, generator):
 
     customers = []
@@ -64,32 +54,26 @@ def generate_customers(number, generator):
 
     for i in range(number):
 
-        # First customer arrives at time zero
         if i == 0:
             arrival_rn = None
             interarrival = 0
 
         else:
-            # Generate random number for interarrival time
             arrival_rn = generator.generate()
             interarrival = get_interarrival_time(arrival_rn)
 
             arrival_time += interarrival
 
-        # Generate random number for service type
         service_rn = generator.generate()
         service_type = get_service_type(service_rn)
 
-        # Generate random number for service time
         service_time_rn = generator.generate()
 
-        # Determine service time according to service type
         if service_type == "Account Service":
             service_time = get_account_service_time(service_time_rn)
         else:
             service_time = get_teller_service_time(service_time_rn)
 
-        # Store customer information
         customer = {
             "id": i + 1,
             "arrival_rn": arrival_rn,
@@ -105,8 +89,6 @@ def generate_customers(number, generator):
 
     return customers
 
-
-# Choose the correct queue
 def choose_queue(service_type, drive_in_waiting):
 
     if service_type == "Account Service":
